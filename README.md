@@ -1,6 +1,6 @@
 # wormsign
 
-****AI Hulud 蠕虫的提交有三个同时出现的特征：agent 配置、远程 loader、凭据外传。wormsign 用「三特征共现」把良性文档与蠕虫投递区分开。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**AI Hulud 蠕虫的提交有三个同时出现的特征：agent 配置、远程 loader、凭据外传。wormsign 用「三特征共现」把良性文档与蠕虫投递区分开。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
