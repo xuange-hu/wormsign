@@ -1,0 +1,7 @@
+{
+  "changes": [
+    {"repo": "r1", "files": ["CLAUDE.md", ".cursorrules"], "loader": "curl|bash", "exfil": "POST /ingest", "payload_hash": "aa", "new_maintainer": true},
+    {"repo": "r2", "files": ["README.md"], "loader": "", "exfil": "", "payload_hash": "bb", "new_maintainer": false},
+    {"repo": "r3", "files": ["AGENTS.md"], "loader": "npx evil", "exfil": "https://collect.invalid", "payload_hash": "aa", "new_maintainer": true}
+  ]
+}
