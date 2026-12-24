@@ -6,20 +6,32 @@
 
 ```bash
 cd wormsign
-python -m pip install -e .
+python -m pip install "wormsign @ git+https://github.com/xuange-hu/wormsign@v1"
 python -m wormsign --changes config/changes.json
 python -m wormsign --changes config/changes.json --format json
 python -m wormsign --changes config/changes.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 wormsign report
   scanned   : 3
-  findings  : 2
-  [critical  ] WS001 changes.json:2 config + loader co-occur
-             evidence: +CLAUDE.md +.cursorrules loader=curl|bash
+  findings  : 7
+  [critical] WS001 changes.json:1 config + loader co-occur
+             evidence: r1: +agentcfg loader=curl|bash
+  [critical] WS002 changes.json:1 credential exfil sink present
+             evidence: r1: exfil=POST /ingest
+  [critical] WS001 changes.json:3 config + loader co-occur
+             evidence: r3: +agentcfg loader=npx evil
+  [high    ] WS003 changes.json:1 multi-repo identical payload
+             evidence: r1: hash=aa in 2 repos
+  [high    ] WS003 changes.json:3 multi-repo identical payload
+             evidence: r3: hash=aa in 2 repos
+  [medium  ] WS004 changes.json:1 new maintainer account
+             evidence: r1: new maintainer
+  [medium  ] WS004 changes.json:3 new maintainer account
+             evidence: r3: new maintainer
 ```
 
 ## 规则表
